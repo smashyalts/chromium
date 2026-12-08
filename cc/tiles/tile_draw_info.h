@@ -107,9 +107,11 @@ class CC_EXPORT TileDrawInfo {
 
   void set_oom() { mode_ = OOM_MODE; }
 
-  Mode mode_ = RESOURCE_MODE;
-  SkColor4f solid_color_ = SkColors::kWhite;
+  // Ordered pointer-first so `mode_` and the bools fill one 8-byte slot
+  // (32 bytes instead of 40; this is embedded in every Tile).
   ResourcePool::InUsePoolResource resource_;
+  SkColor4f solid_color_ = SkColors::kWhite;
+  Mode mode_ = RESOURCE_MODE;
   bool is_resource_ready_to_draw_ = false;
 
   // Set to true if |resource_| was rasterized with checker-imaged content. The
