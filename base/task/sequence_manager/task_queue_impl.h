@@ -358,9 +358,12 @@ class BASE_EXPORT TaskQueueImpl : public TaskQueue {
    private:
     ~TaskRunner() final;
 
+    // Declared first so that it packs into the 4 bytes after the base
+    // class's ref count instead of adding a padded slot at the end (40 -> 32
+    // bytes per runner in release builds).
+    const TaskType task_type_;
     const scoped_refptr<GuardedTaskPoster> task_poster_;
     const scoped_refptr<AssociatedThreadId> associated_thread_;
-    const TaskType task_type_;
   };
 
   class OnTaskPostedCallbackHandleImpl
