@@ -339,8 +339,8 @@ class CC_EXPORT GpuImageDecodeCache
     // Dark mode color filter cache.
     struct SkIRectCompare {
       bool operator()(const SkIRect& a, const SkIRect& b) const {
-        return a.fLeft < b.fLeft || a.fTop < b.fTop || a.fRight < b.fRight ||
-               a.fBottom < b.fBottom;
+        return std::tie(a.fLeft, a.fTop, a.fRight, a.fBottom) <
+               std::tie(b.fLeft, b.fTop, b.fRight, b.fBottom);
       }
     };
 
