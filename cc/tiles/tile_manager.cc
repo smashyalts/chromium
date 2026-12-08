@@ -1247,9 +1247,11 @@ void TileManager::ScheduleTasks(PrioritizedWorkToSchedule work_to_schedule) {
     }
   }
 
-  new_locked_images.insert(new_locked_images.end(),
-                           work_to_schedule.extra_prepaint_images.begin(),
-                           work_to_schedule.extra_prepaint_images.end());
+  // `extra_prepaint_images` is cleared below without being read again.
+  new_locked_images.insert(
+      new_locked_images.end(),
+      std::make_move_iterator(work_to_schedule.extra_prepaint_images.begin()),
+      std::make_move_iterator(work_to_schedule.extra_prepaint_images.end()));
 
   // TODO(vmpstr): SOON is misleading here, but these images can come from
   // several diffent tiles. Rethink what we actually want to trace here. Note
