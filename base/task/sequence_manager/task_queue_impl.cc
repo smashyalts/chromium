@@ -156,9 +156,9 @@ TaskQueueImpl::TaskRunner::TaskRunner(
     scoped_refptr<GuardedTaskPoster> task_poster,
     scoped_refptr<AssociatedThreadId> associated_thread,
     TaskType task_type)
-    : task_poster_(std::move(task_poster)),
-      associated_thread_(std::move(associated_thread)),
-      task_type_(task_type) {}
+    : task_type_(task_type),
+      task_poster_(std::move(task_poster)),
+      associated_thread_(std::move(associated_thread)) {}
 
 TaskQueueImpl::TaskRunner::~TaskRunner() = default;
 
