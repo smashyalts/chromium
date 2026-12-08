@@ -65,8 +65,8 @@ void UIResourceManager::RecreateUIResources() {
 
 base::flat_map<UIResourceId, gfx::Size> UIResourceManager::GetUIResourceSizes()
     const {
-  base::flat_map<UIResourceId, gfx::Size>::container_type items(
-      ui_resource_client_map_.size());
+  base::flat_map<UIResourceId, gfx::Size>::container_type items;
+  items.reserve(ui_resource_client_map_.size());
   for (const auto& pair : ui_resource_client_map_) {
     items.push_back({pair.first, pair.second.size});
   }
