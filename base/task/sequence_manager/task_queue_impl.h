@@ -404,6 +404,8 @@ class BASE_EXPORT TaskQueueImpl : public TaskQueue {
     // TODO(crbug.com/40735653): we pass SequenceManager to be able to record
     // crash keys. Remove this parameter after chasing down this crash.
     void SweepCancelledTasks(SequenceManagerImpl* sequence_manager);
+    // Releases heap capacity left over from a burst of delayed tasks.
+    void MaybeShrinkQueue();
     ListValue AsValue(TimeTicks now) const;
 
    private:

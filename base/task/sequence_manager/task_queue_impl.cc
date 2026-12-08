@@ -1290,6 +1290,7 @@ void TaskQueueImpl::UpdateCrossThreadQueueStateLocked() {
 
 void TaskQueueImpl::ReclaimMemory(TimeTicks now) {
   if (main_thread_only().delayed_incoming_queue.empty()) {
+    main_thread_only().delayed_incoming_queue.MaybeShrinkQueue();
     return;
   }
 
@@ -1302,6 +1303,8 @@ void TaskQueueImpl::ReclaimMemory(TimeTicks now) {
   if (!main_thread_only().delayed_work_queue) {
     return;
   }
+
+  main_thread_only().delayed_incoming_queue.MaybeShrinkQueue();
 
   LazyNow lazy_now(now);
   UpdateWakeUp(&lazy_now);
@@ -1731,6 +1734,20 @@ void TaskQueueImpl::DelayedIncomingQueue::SweepCancelledTasks(
   // Note: IntrusiveHeap::EraseIf() is safe against re-entrancy caused by
   // deleted tasks posting new tasks.
   queue_.EraseIf([](const Task& task) { return task.task.IsCancelled(); });
+}
+
+void TaskQueueImpl::DelayedIncomingQueue::MaybeShrinkQueue() {
+  // The heap's vector never shrinks on its own, so a burst of delayed tasks
+  // (e.g. a pile-up of cancelled timers) would otherwise pin its peak capacity
+  // for the lifetime of the queue. Only shrink when mostly empty, so a queue
+  // that hovers around a steady size isn't reallocated every sweep.
+  // Reallocation keeps elements at the same indexes, so outstanding
+  // HeapHandles stay valid.
+  constexpr size_t kMinCapacityToShrink = 32;
+  if (queue_.capacity() > kMinCapacityToShrink &&
+      queue_.size() < queue_.capacity() / 4) {
+    queue_.shrink_to_fit();
+  }
 }
 
 ListValue TaskQueueImpl::DelayedIncomingQueue::AsValue(TimeTicks now) const {
