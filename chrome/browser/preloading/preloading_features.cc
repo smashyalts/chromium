@@ -6,7 +6,7 @@
 
 namespace features {
 
-BASE_FEATURE(kPrewarm, base::FEATURE_ENABLED_BY_DEFAULT);
+BASE_FEATURE(kPrewarm, base::FEATURE_DISABLED_BY_DEFAULT);
 BASE_FEATURE(kPrewarmZeroSuggestTrigger, base::FEATURE_DISABLED_BY_DEFAULT);
 BASE_FEATURE(kPrewarmPageLoadAndTabSwitchAfterPaintTrigger,
              base::FEATURE_DISABLED_BY_DEFAULT);

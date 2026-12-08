@@ -217,7 +217,7 @@ void ThumbnailImage::NotifyCompressedDataObservers(
 std::vector<uint8_t> ThumbnailImage::CompressBitmap(
     SkBitmap bitmap,
     std::optional<uint64_t> frame_id) {
-  constexpr int kCompressionQuality = 97;
+  constexpr int kCompressionQuality = 80;
   std::optional<std::vector<uint8_t>> data;
 
   if (frame_id) {

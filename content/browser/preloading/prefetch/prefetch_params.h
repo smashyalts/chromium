@@ -112,7 +112,7 @@ CONTENT_EXPORT std::string GetMetricsSuffixTriggerTypeAndEagerness(
     const std::optional<std::string>& histogram_suffix);
 
 // The max number of immediate prefetches allowed.
-inline constexpr size_t kMaxNumberOfImmediatePrefetchesPerPage = 50;
+inline constexpr size_t kMaxNumberOfImmediatePrefetchesPerPage = 10;
 // The max number of conservative prefetches allowed.
 inline constexpr size_t kMaxNumberOfConservativePrefetchesPerPage = 2;
 

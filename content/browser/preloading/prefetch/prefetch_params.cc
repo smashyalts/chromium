@@ -136,7 +136,7 @@ base::TimeDelta PrefetchContainerDefaultTtlInPrefetchService() {
   // prefetch forever.
   return base::Seconds(base::GetFieldTrialParamByFeatureAsInt(
       features::kPrefetchUseContentRefactor, "prefetch_container_lifetime_s",
-      10 * 60 /* 10 minutes */));
+      2 * 60 /* 2 minutes */));
 }
 
 bool PrefetchServiceHTMLOnly() {

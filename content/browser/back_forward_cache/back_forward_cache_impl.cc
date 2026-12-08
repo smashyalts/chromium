@@ -79,7 +79,7 @@ class RenderProcessHostInternalObserver;
 BASE_FEATURE(kBackForwardCacheSize, base::FEATURE_ENABLED_BY_DEFAULT);
 // Sets BackForwardCache cache_size=6.
 const base::FeatureParam<int> kBackForwardCacheSizeCacheSize{
-    &kBackForwardCacheSize, "cache_size", 6};
+    &kBackForwardCacheSize, "cache_size", 2};
 // Disables EnforceCacheSizeLimitInternal() with foreground_cache_size=0, as
 // the BFCachePolicy manager takes care of pruning for foreground tabs as well.
 const base::FeatureParam<int> kBackForwardCacheSizeForegroundCacheSize{
@@ -136,7 +136,7 @@ using blink::scheduler::WebSchedulerTrackedFeatures;
 
 // The default time to live in seconds for documents in BackForwardCache.
 // See also crbug.com/1305878.
-static constexpr int kDefaultTimeToLiveInBackForwardCacheInSeconds = 600;
+static constexpr int kDefaultTimeToLiveInBackForwardCacheInSeconds = 180;
 
 #if BUILDFLAG(IS_ANDROID)
 bool IsProcessBindingEnabled() {

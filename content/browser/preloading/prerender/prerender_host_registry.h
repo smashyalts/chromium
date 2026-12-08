@@ -89,8 +89,8 @@ class CONTENT_EXPORT PrerenderHostRegistry : public WebContentsObserver,
   static constexpr base::TimeDelta kTimeToLiveInBackgroundForEmbedder =
       base::Seconds(19);
   static constexpr base::TimeDelta kTimeToLiveInBackgroundForSpeculationRules =
-      base::Seconds(600);
-  static constexpr int kMaxRunningSpeculationRulesImmediatePrerenders = 10;
+      base::Seconds(60);
+  static constexpr int kMaxRunningSpeculationRulesImmediatePrerenders = 3;
   static constexpr int kMaxRunningSpeculationRulesNonImmediatePrerenders = 2;
 
   using PassKey = base::PassKey<PrerenderHostRegistry>;
