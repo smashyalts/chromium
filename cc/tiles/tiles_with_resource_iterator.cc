@@ -88,7 +88,6 @@ bool TilesWithResourceIterator::FindNextInPictureLayerTilingSet() {
     tile_iterator_.emplace(CurrentPictureLayerTiling());
     if (FindNextInTileIterator())
       return true;
-    ++current_picture_layer_tiling_index_;
   }
   return false;
 }
@@ -96,7 +95,9 @@ bool TilesWithResourceIterator::FindNextInPictureLayerTilingSet() {
 bool TilesWithResourceIterator::FindNextInTileIterator() {
   for (; !tile_iterator_->AtEnd(); tile_iterator_->Next()) {
     Tile* tile = tile_iterator_->GetCurrent();
-    if (visited_.insert(tile).second && tile->draw_info().has_resource())
+    // Check for a resource first so `visited_` only tracks tiles that can be
+    // returned, rather than allocating a set node for every tile visited.
+    if (tile->draw_info().has_resource() && visited_.insert(tile).second)
       return true;
   }
   return false;
