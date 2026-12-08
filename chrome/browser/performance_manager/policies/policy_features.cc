@@ -147,11 +147,11 @@ BASE_FEATURE(kBackgroundTabLoadingPolicyTuning,
 BASE_FEATURE_PARAM(int,
                    kBackgroundTabLoadingMinTabsToLoad,
                    &kBackgroundTabLoadingPolicyTuning,
-                   4);
+                   0);
 BASE_FEATURE_PARAM(int,
                    kBackgroundTabLoadingMaxTabsToLoad,
                    &kBackgroundTabLoadingPolicyTuning,
-                   20);
+                   0);
 
 // Minimum free physical memory (MiB) required to load tabs beyond
 // `kBackgroundTabLoadingMinTabsToLoad`. 0 disables the free-memory check.

@@ -340,12 +340,12 @@ class BackgroundTabLoadingPolicy
 
   // The minimum total number of restored tabs to load, unless overridden in a
   // test or field trial.
-  static constexpr uint32_t kMinTabsToLoad = 4;
+  static constexpr uint32_t kMinTabsToLoad = 0;
   uint32_t min_tabs_to_load_ = kMinTabsToLoad;
 
   // The maximum total number of restored tabs to load, unless overridden in a
   // test or field trial.
-  static constexpr uint32_t kMaxTabsToLoad = 20;
+  static constexpr uint32_t kMaxTabsToLoad = 0;
   uint32_t max_tabs_to_load_ = kMaxTabsToLoad;
 
   // The minimum amount of memory to keep free.
