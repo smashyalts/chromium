@@ -271,6 +271,10 @@ class NGShapeCache : public GarbageCollected<NGShapeCache>,
     if (can_cache && !shape_result->HasFallbackFonts(primary_font_) &&
         !shape_result->HasNotDefGlyph()) {
       add_result.stored_value->value = shape_result;
+    } else {
+      // Don't leave the null placeholder behind: it would occupy a slot and
+      // count toward kMaxSize, and is never swept by GC.
+      map.erase(key);
     }
 
     return shape_result;
