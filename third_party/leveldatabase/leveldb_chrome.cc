@@ -50,12 +50,12 @@ namespace {
 // (which makes sense) with no obvious speed regression. Building on this, this
 // feature will allow measuring the speed/memory impact of always keeping the
 // caches smaller.
-BASE_FEATURE(kLevelDBCacheSize, base::FEATURE_DISABLED_BY_DEFAULT);
+BASE_FEATURE(kLevelDBCacheSize, base::FEATURE_ENABLED_BY_DEFAULT);
 BASE_FEATURE_PARAM(size_t,
                    kLevelDBCacheSize_SizeBytes,
                    &kLevelDBCacheSize,
                    "leveldb_cache_size_bytes",
-                   base::KiB(256).InBytes());
+                   base::MiB(1).InBytes());
 
 size_t DefaultBlockCacheSize() {
   if (base::FeatureList::IsEnabled(kLevelDBCacheSize)) {

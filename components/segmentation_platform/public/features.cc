@@ -16,12 +16,7 @@ BASE_FEATURE(kSegmentationPlatformFeature,
              base::FEATURE_ENABLED_BY_DEFAULT);
 
 BASE_FEATURE(kSegmentationPlatformUkmEngine,
-
-#if BUILDFLAG(IS_CHROMEOS)
              base::FEATURE_DISABLED_BY_DEFAULT);
-#else
-             base::FEATURE_ENABLED_BY_DEFAULT);
-#endif
 
 BASE_FEATURE(kSegmentationPlatformAdaptiveToolbarV2Feature,
              base::FEATURE_ENABLED_BY_DEFAULT);
