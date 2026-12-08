@@ -207,27 +207,28 @@ class CC_EXPORT PictureLayerTilingSet {
                            double current_frame_time_in_seconds,
                            float ideal_contents_scale);
 
+  // Fields are grouped by alignment (8-byte, then 4-byte, then 1-byte) to
+  // avoid padding holes: 152 bytes instead of 168.
   std::vector<std::unique_ptr<PictureLayerTiling>> tilings_;
-
-  bool all_tiles_done_ : 1 = true;
+  raw_ptr<PictureLayerTilingClient> client_;
+  // State saved for computing velocities based on finite differences.
+  // .back() of the vector refers to the most recent FrameVisibleRect.
+  std::vector<FrameVisibleRect> visible_rect_history_;
+  scoped_refptr<RasterSource> raster_source_;
 
   const int tiling_interest_area_padding_;
   const float skewport_target_time_in_seconds_;
   const int skewport_extrapolation_limit_in_screen_pixels_;
   WhichTree tree_;
-  raw_ptr<PictureLayerTilingClient> client_;
   const float max_preraster_distance_;
-  // State saved for computing velocities based on finite differences.
-  // .back() of the vector refers to the most recent FrameVisibleRect.
-  std::vector<FrameVisibleRect> visible_rect_history_;
-  StateSinceLastTilePriorityUpdate state_since_last_tile_priority_update_;
-
-  scoped_refptr<RasterSource> raster_source_;
 
   gfx::Rect visible_rect_in_layer_space_;
   gfx::Rect skewport_rect_in_layer_space_;
   gfx::Rect soon_border_rect_in_layer_space_;
   gfx::Rect eventually_rect_in_layer_space_;
+
+  StateSinceLastTilePriorityUpdate state_since_last_tile_priority_update_;
+  bool all_tiles_done_ : 1 = true;
 
   friend class Iterator;
 };

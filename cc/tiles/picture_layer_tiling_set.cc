@@ -63,12 +63,12 @@ PictureLayerTilingSet::PictureLayerTilingSet(
     float skewport_target_time_in_seconds,
     int skewport_extrapolation_limit_in_screen_pixels,
     float max_preraster_distance)
-    : tiling_interest_area_padding_(tiling_interest_area_padding),
+    : client_(client),
+      tiling_interest_area_padding_(tiling_interest_area_padding),
       skewport_target_time_in_seconds_(skewport_target_time_in_seconds),
       skewport_extrapolation_limit_in_screen_pixels_(
           skewport_extrapolation_limit_in_screen_pixels),
       tree_(tree),
-      client_(client),
       max_preraster_distance_(max_preraster_distance) {}
 
 PictureLayerTilingSet::~PictureLayerTilingSet() = default;
