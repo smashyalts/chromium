@@ -66,10 +66,6 @@ struct BASE_EXPORT TaskMetadata {
   TimeDelta leeway;
   subtle::DelayPolicy delay_policy = subtle::DelayPolicy::kFlexibleNoSooner;
 
-  // Chain of symbols of the parent tasks which led to this one being posted.
-  static constexpr size_t kTaskBacktraceLength = 4;
-  std::array<uintptr_t, kTaskBacktraceLength> task_backtrace = {};
-
   // The context of the IPC message that was being handled when this task was
   // posted. This is a hash of the IPC message name that is set within the scope
   // of an IPC handler and when symbolized uniquely identifies the message being
@@ -77,7 +73,13 @@ struct BASE_EXPORT TaskMetadata {
   // next. For example, if pending task A was posted while handling an IPC,
   // and pending task B was posted from within pending task A, then pending task
   // B will not inherit the |ipc_hash| of pending task A.
+  // Placed here to fill the padding after the 4-byte `delay_policy`.
   uint32_t ipc_hash = 0;
+
+  // Chain of symbols of the parent tasks which led to this one being posted.
+  static constexpr size_t kTaskBacktraceLength = 4;
+  std::array<uintptr_t, kTaskBacktraceLength> task_backtrace = {};
+
   const char* ipc_interface_name = nullptr;
 
   // Secondary sort key for run time.
