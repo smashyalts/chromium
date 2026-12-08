@@ -34,7 +34,7 @@ namespace content {
 
 // Enables killing spare renders when memory pressure signal is received.
 BASE_FEATURE(kKillSpareRenderOnMemoryPressure,
-             base::FEATURE_DISABLED_BY_DEFAULT);
+             base::FEATURE_ENABLED_BY_DEFAULT);
 
 // Enables killing the spare renderer only under critical memory pressure,
 // without changing the moderate threshold that blocks creating a new spare.

@@ -1788,12 +1788,7 @@ BASE_FEATURE(kProcessPerSiteSkipEnterpriseUsers,
 // Note: The "ProcessPerSiteUpToMainFrameThreshold" feature is defined in
 // //content.
 
-BASE_FEATURE(kProcessPerSiteForDSE,
-#if BUILDFLAG(IS_ANDROID)
-             base::FEATURE_DISABLED_BY_DEFAULT
-#else
-             base::FEATURE_ENABLED_BY_DEFAULT
-#endif
+BASE_FEATURE(kProcessPerSiteForDSE, base::FEATURE_DISABLED_BY_DEFAULT
 );
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
