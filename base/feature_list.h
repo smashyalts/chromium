@@ -663,8 +663,9 @@ class BASE_EXPORT FeatureList {
   static uint16_t GetCachingContext();
 
   struct OverrideEntry {
-    // The overridden enable (on/off) state of the feature.
-    OverrideState overridden_state;
+    // Fields are ordered pointer-first so that `overridden_state` and
+    // `overridden_by_field_trial` share one 8-byte slot (16 bytes instead of
+    // 24 per entry).
 
     // An optional associated field trial, which will be activated when the
     // state of the feature is queried for the first time. Weak pointer to the
@@ -675,6 +676,9 @@ class BASE_EXPORT FeatureList {
     // updated afterwards. The mutators (RegisterOverride() and
     // AssociateReportingFieldTrial()) CHECK(!initialized_) for this reason.
     raw_ptr<base::FieldTrial> field_trial;
+
+    // The overridden enable (on/off) state of the feature.
+    OverrideState overridden_state;
 
     // Specifies whether the feature's state is overridden by |field_trial|.
     // If it's not, and |field_trial| is not null, it means it is simply an
