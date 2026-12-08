@@ -27,9 +27,6 @@ MemorySaverController::MemorySaverController() {
       Thread::MainThread()->Scheduler()->ToMainThreadScheduler();
   DCHECK(scheduler);
   sample_timer_.SetTaskRunner(scheduler->NonWakingTaskRunner());
-  if (base::SysInfo::AmountOfTotalPhysicalMemory() >= base::MiB(4000)) {
-    return;
-  }
   if (base::FeatureList::IsEnabled(features::kMemorySaverModeRenderTuning)) {
     sample_timer_.Start(FROM_HERE, base::Seconds(5), this,
                         &MemorySaverController::Sample);

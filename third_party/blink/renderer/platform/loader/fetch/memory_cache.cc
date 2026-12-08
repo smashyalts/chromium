@@ -138,11 +138,7 @@ constexpr char kMemoryConsumerName[] = "MemoryCache";
 static Persistent<MemoryCache>* g_memory_cache;
 
 static constexpr base::TimeDelta kDefaultStrongReferencePruneDelay =
-#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-    base::Minutes(60);
-#else
     base::Minutes(5);
-#endif
 
 ScopedMemoryCacheForTesting::ScopedMemoryCacheForTesting(
     Persistent<MemoryCache> cache) {

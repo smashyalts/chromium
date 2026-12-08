@@ -752,7 +752,7 @@ BASE_FEATURE(kOffscreenCanvasPropagateVisibility,
 BASE_FEATURE(kOffscreenCanvasSyncAnimationState,
              base::FEATURE_ENABLED_BY_DEFAULT);
 
-BASE_FEATURE(kWebGLDiscardBackBuffer, base::FEATURE_DISABLED_BY_DEFAULT);
+BASE_FEATURE(kWebGLDiscardBackBuffer, base::FEATURE_ENABLED_BY_DEFAULT);
 
 // Automatically convert light-themed pages to use a Blink-generated dark theme
 BASE_FEATURE(kForceWebContentsDarkMode,
@@ -1570,22 +1570,14 @@ BASE_FEATURE_PARAM(int,
                    kMemoryCacheStrongReferenceTotalSizeThresholdParam,
                    &kMemoryCacheStrongReference,
                    "memory_cache_strong_ref_total_size_threshold",
-#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-                   200 * 1024 * 1024
-#else
                    15 * 1024 * 1024
-#endif
 );
 
 BASE_FEATURE_PARAM(int,
                    kMemoryCacheStrongReferenceResourceSizeThresholdParam,
                    &kMemoryCacheStrongReference,
                    "memory_cache_strong_ref_resource_size_threshold",
-#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-                   100 * 1024 * 1024
-#else
                    3 * 1024 * 1024
-#endif
 );
 
 BASE_FEATURE(kMemoryPurgeOnFreeze,
@@ -1605,7 +1597,7 @@ BASE_FEATURE_PARAM(int,
                    "data_uri_memory_cache_total_size_threshold",
                    512 * 1024);
 
-BASE_FEATURE(kMemorySaverModeRenderTuning, base::FEATURE_DISABLED_BY_DEFAULT);
+BASE_FEATURE(kMemorySaverModeRenderTuning, base::FEATURE_ENABLED_BY_DEFAULT);
 BASE_FEATURE_PARAM(int,
                    kAvailableMemoryThresholdParamMb,
                    &kMemorySaverModeRenderTuning,
@@ -1831,11 +1823,7 @@ BASE_FEATURE(kReleaseResourceStrongReferencesOnMemoryPressure,
 
 // Whether `blink::Resource` deletes its decoded data on memory pressure.
 BASE_FEATURE(kReleaseResourceDecodedDataOnMemoryPressure,
-#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-             base::FEATURE_DISABLED_BY_DEFAULT
-#else
              base::FEATURE_ENABLED_BY_DEFAULT
-#endif
 );
 
 // Flag guard for removing usage of the CommitNavigationParams.redirects
