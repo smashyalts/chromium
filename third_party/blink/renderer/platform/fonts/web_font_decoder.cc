@@ -302,16 +302,14 @@ base::expected<DecodedWebFont, String> DecodeWebFont(
     return base::unexpected(ots_context.GetErrorString());
   }
 
-  const void* decoded_data = output->get();
   DecodedWebFont result;
   result.ift_patcher = std::move(ift_patcher);
   result.decoded_size = base::checked_cast<size_t>(output->Tell());
-  sk_sp<SkData> sk_data = SkData::MakeWithProc(
-      decoded_data, result.decoded_size,
-      [](const void*, void* output) {
-        delete static_cast<const ots::ExpandingMemoryStream*>(output);
-      },
-      output.release());
+  // `output` grows by doubling, so its buffer can be up to ~2x decoded_size.
+  // Copy into an exactly-sized SkData so the typeface doesn't retain that
+  // slack for its lifetime; `output` is freed when it goes out of scope.
+  sk_sp<SkData> sk_data =
+      SkData::MakeWithCopy(output->get(), result.decoded_size);
 
   if (!WebFontTypefaceFactory::CreateTypeface(sk_data, result.sk_typeface)) {
     return base::unexpected("Unable to instantiate font face from font data.");
