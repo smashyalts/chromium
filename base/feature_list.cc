@@ -1204,7 +1204,12 @@ void FeatureList::FinalizeInitialization() {
   DCHECK(!initialized_);
   // Store the field trial list pointer for DCHECKing.
   field_trial_list_ = FieldTrialList::GetInstance();
+  // `overrides_` is immutable from here on, so drop the slack left by
+  // incremental growth in RegisterOverride(). This must happen before
+  // BuildTrialToFeaturesIndex(), which stores string_views into the keys.
+  overrides_.shrink_to_fit();
   BuildTrialToFeaturesIndex();
+  trial_to_features_.shrink_to_fit();
   initialized_ = true;
 }
 
@@ -1617,8 +1622,8 @@ bool FeatureList::AllowFeatureAccess(const Feature& feature) const {
 
 FeatureList::OverrideEntry::OverrideEntry(OverrideState overridden_state,
                                           FieldTrial* field_trial)
-    : overridden_state(overridden_state),
-      field_trial(field_trial),
+    : field_trial(field_trial),
+      overridden_state(overridden_state),
       overridden_by_field_trial(field_trial != nullptr) {}
 
 FeatureList::Accessor::Accessor(FeatureList* feature_list)
