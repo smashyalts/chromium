@@ -4,6 +4,8 @@
 
 #include "third_party/blink/renderer/platform/fonts/shaping/frame_shape_cache.h"
 
+#include <type_traits>
+
 #include "third_party/blink/renderer/platform/fonts/plain_text_node.h"
 #include "third_party/blink/renderer/platform/fonts/shaping/shape_result.h"
 
@@ -15,11 +17,12 @@ namespace blink {
 constexpr wtf_size_t kMaximumNodeCacheEntries = 32768;
 constexpr wtf_size_t kMaximumShapeCacheEntries = 32768;
 
-FrameShapeCache::FrameShapeCache() {
-  // `80` and `180` were chosen for Speedometer3 Charts-chartjs.
-  node_map_.ReserveCapacityForSize(80u);
-  shape_map_.ReserveCapacityForSize(180u);
-}
+// Maps are only pre-sized once they hold this many entries. Reserving up
+// front cost ~26 KB per (canvas, font) cache even when it held a single
+// string, e.g. for one-off measureText() calls.
+constexpr wtf_size_t kReserveThreshold = 16;
+
+FrameShapeCache::FrameShapeCache() = default;
 
 void FrameShapeCache::Trace(Visitor* visitor) const {
   visitor->Trace(node_map_);
@@ -47,6 +50,11 @@ E* FrameShapeCache::FindOrCreateEntry(const String& text,
                                       TextDirection direction,
                                       HeapHashMap<KeyType, E>& map,
                                       LruList& lru_list) {
+  if (map.size() == kReserveThreshold) {
+    // `80` and `180` were chosen for Speedometer3 Charts-chartjs. Done before
+    // insert() so the returned entry pointer isn't invalidated by a rehash.
+    map.ReserveCapacityForSize(std::is_same_v<E, NodeEntry> ? 80u : 180u);
+  }
   auto result = map.insert(KeyType{text, direction}, E());
   if (result.is_new_entry) {
     return &result.stored_value->value;
